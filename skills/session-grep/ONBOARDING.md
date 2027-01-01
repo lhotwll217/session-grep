@@ -24,7 +24,7 @@ node session-grep.mjs --list-roots
 
 Hosts and launchers are not transcript formats. Roots are keyed by adapter `type`
 (`claude`, `codex`, `opencode`, `pi`) and directory. Quick existence check:
-`ls -d ~/.claude/projects ~/.codex/sessions 2>/dev/null`.
+`ls -d ~/.claude/projects ~/.codex/sessions ~/.local/share/opencode 2>/dev/null`.
 
 ## First run on a machine
 
@@ -102,13 +102,15 @@ parser implementations in `adapters/`.
 
 One file per tool in `adapters/`, each exporting `{name, detect(file), message(record, opts)}`.
 Supporting a new JSONL-based tool means dropping one file there and adding a
-`--self-test` fixture; non-JSONL formats also need a reader change in the script.
+`--self-test` fixture. Non-JSONL adapters can additionally expose
+`materialize(root, destination, opts)` to feed temporary JSONL into the same
+retrieval pipeline; OpenCode's SQLite adapter uses this seam.
 
 Adapter contract: every current and future adapter MUST surface readable reasoning
 traces as conversation text; only encrypted or opaque reasoning stays skipped. Today:
-Claude `thinking` blocks and Codex `agent_reasoning` are surfaced; Codex encrypted
-`reasoning` is skipped; Pi persists no standalone reasoning records, only
-`thinking_level_change` config events.
+Claude `thinking` blocks, Codex `agent_reasoning`, and OpenCode `reasoning` parts are
+surfaced; Codex encrypted `reasoning` is skipped; Pi persists no standalone reasoning
+records, only `thinking_level_change` config events.
 
 Verify after any change or copy:
 

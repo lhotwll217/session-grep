@@ -7,9 +7,9 @@ description: >-
 # session-grep
 
 Searches local AI CLI session files and returns bounded message context with a stable
-pointer per hit. Reasoning traces (Claude `thinking`, Codex `agent_reasoning`) are
-conversation text and always searched; tool output and injected skill bodies are
-excluded by default, and the result says when a match hid behind that exclusion.
+pointer per hit. Reasoning traces (Claude `thinking`, Codex `agent_reasoning`, OpenCode
+`reasoning`) are conversation text and always searched; tool output and injected skill
+bodies are excluded by default, and the result says when a match hid behind that exclusion.
 
 ## How to use
 
