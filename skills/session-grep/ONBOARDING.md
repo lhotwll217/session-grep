@@ -17,13 +17,13 @@ node session-grep.mjs --list-roots
 |---|---|---|
 | Claude Code | `~/.claude/projects` | jsonl (supported) |
 | Codex CLI | `~/.codex/sessions`, `~/.codex/archived_sessions` | jsonl (supported) |
+| OpenCode | `~/.local/share/opencode` | sqlite (supported; requires `sqlite3`) |
 | Pi | `~/.pi/agent/sessions` | jsonl (supported) |
 | Cursor | `~/Library/Application Support/Cursor/User/workspaceStorage` (macOS), `~/.config/Cursor/...` (linux) | sqlite (not yet parseable) |
 | Gemini CLI | `~/.gemini/tmp` | json (not yet parseable) |
-| opencode | `~/.local/share/opencode/storage` | split json (not yet parseable) |
 
 Hosts and launchers are not transcript formats. Roots are keyed by adapter `type`
-(`claude`, `codex`, `pi`) and directory. Quick existence check:
+(`claude`, `codex`, `opencode`, `pi`) and directory. Quick existence check:
 `ls -d ~/.claude/projects ~/.codex/sessions 2>/dev/null`.
 
 ## First run on a machine

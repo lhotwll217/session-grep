@@ -1,7 +1,7 @@
 ---
 name: session-grep
 description: >-
-  Find content and sessions in local AI session transcripts (Claude Code, Codex, Pi): ranked any-word search, literal or regex grep, per-session overviews and skims, all with a bounded output budget and drill-in pointers. Use when the user asks what was said, decided, or done in a past session, wants to locate which session something happened in, or wants exact text or a pattern with the messages around it.
+  Find content and sessions in local AI session transcripts (Claude Code, Codex, OpenCode, Pi): ranked any-word search, literal or regex grep, per-session overviews and skims, all with a bounded output budget and drill-in pointers. Use when the user asks what was said, decided, or done in a past session, wants to locate which session something happened in, or wants exact text or a pattern with the messages around it.
 ---
 
 # session-grep
