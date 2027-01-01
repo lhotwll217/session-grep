@@ -74,7 +74,9 @@ test('adapter equivalence: three encodings parse to identical roles, texts, orde
   const bySource = {};
   for (const m of out.matches) (bySource[m.source] ??= []).push(m);
   assert.deepEqual(Object.keys(bySource).sort(), ['claude', 'codex', 'pi']);
-  const shape = (ms) => ms.sort((a, b) => a.index - b.index).map((m) => `${m.index}|${m.match.role}|${m.match.text}`);
+  // Compare role and text, not idx: Claude and Pi skip a hidden tool record, so
+  // their stable indexes diverge from Codex, which never stored that record.
+  const shape = (ms) => ms.sort((a, b) => a.index - b.index).map((m) => `${m.match.role}|${m.match.text}`);
   const claude = shape(bySource.claude.filter((m) => m.id === 'claudeaaaa'));
   assert.deepEqual(shape(bySource.codex), claude);
   assert.deepEqual(shape(bySource.pi), claude);
